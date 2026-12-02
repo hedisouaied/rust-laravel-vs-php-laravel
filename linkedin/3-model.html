@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/rust.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/php.min.js"></script>
+</head>
+<body>
+<div class="slide">
+    <div class="kicker">02 · Models</div>
+    <h2>In Rust, the struct <span class="rust">is</span> the schema.</h2>
+
+    <div class="code-pair">
+        <div class="code-block">
+            <header><span class="tag php">Laravel PHP</span><span>app/Models/Task.php</span></header>
+<pre><code class="language-php">#[Fillable(['title', 'notes', 'completed_at'])]
+class Task extends Model
+{
+    protected function casts(): array
+    {
+        return ['completed_at' =&gt; 'datetime'];
+    }
+}</code></pre>
+        </div>
+        <div class="code-block">
+            <header><span class="tag rust">Laravel Rust</span><span>src/models/task.rs</span></header>
+<pre><code class="language-rust">#[model]
+pub struct Task {
+    pub id: i64,
+    pub title: String,
+    pub notes: Option&lt;String&gt;,
+    pub completed_at: Option&lt;Timestamp&gt;,
+    pub created_at: Timestamp,
+    pub updated_at: Timestamp,
+}</code></pre>
+        </div>
+    </div>
+
+    <div class="callouts">
+        <div class="callout"><span class="n">1</span><span>Nullable columns are <b>Option&lt;T&gt;</b>, so null checks can't be forgotten.</span></div>
+        <div class="callout"><span class="n">2</span><span><b>Task::title</b> is a typed column. A misspelled column is a compile error, not a 500 in production.</span></div>
+        <div class="callout"><span class="n">3</span><span>Relationships are <b>never lazy-loaded</b>, so N+1 queries can't sneak in.</span></div>
+    </div>
+</div>
+<script>hljs.highlightAll();</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<style>
+    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 8px; }
+    .shot { display: flex; flex-direction: column; gap: 16px; }
+    .shot img { width: 100%; border-radius: 20px; border: 1px solid var(--border); display: block; }
+    .stack { font-size: 21px; line-height: 1.5; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="slide">
+    <div class="kicker">01 · The experiment</div>
+    <h2>Same app. Two stacks.<br>Users can't tell the difference.</h2>
+
+    <div class="shots">
+        <div class="shot">
+            <span class="tag rust">Laravel Rust</span>
+            <img src="assets/app-rust.png" alt="Tasks app running on Laravel Rust">
+            <div class="stack">Rust 1.100 · Axum + Tokio<br>Inertia v3 + React + Tailwind</div>
+        </div>
+        <div class="shot">
+            <span class="tag php">Laravel PHP</span>
+            <img src="assets/app-php.png" alt="Tasks app running on Laravel PHP">
+            <div class="stack">PHP 8.5 · Laravel 13<br>Inertia + React + Tailwind</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <span>The frontend is identical. All the differences are on the backend.</span>
+    </div>
+</div>
+</body>
+</html>

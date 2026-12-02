@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<style>
+    .slide { gap: 30px; }
+    .legend { display: flex; gap: 36px; }
+    .chart { display: flex; flex-direction: column; gap: 22px; }
+    .metric { background: var(--surface-1); border: 1px solid var(--border); border-radius: 24px; padding: 26px 30px 28px; }
+    .metric-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
+    .metric-title { font-size: 27px; font-weight: 700; }
+    .metric-note { font-size: 20px; color: var(--text-secondary); }
+    .row { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 18px; }
+    .row + .row { margin-top: 2px; }
+    .row-label { font-size: 21px; color: var(--text-secondary); font-weight: 500; }
+    .track { display: flex; align-items: center; gap: 16px; height: 50px; }
+    .bar { height: 40px; border-radius: 0 4px 4px 0; min-width: 6px; }
+    .bar.rust { background: var(--series-rust); }
+    .bar.php { background: var(--series-php); }
+    .val { font-size: 25px; font-weight: 700; color: var(--text-primary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .val small { font-size: 19px; font-weight: 500; color: var(--text-secondary); margin-left: 6px; }
+    .axis { border-left: 2px solid var(--border); }
+    .method { margin-top: auto; font-size: 19px; line-height: 1.5; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="slide">
+    <div class="kicker">04 · Benchmark</div>
+    <h2>Rust wins big.<br>The gap depends on the work.</h2>
+    <div class="legend">
+        <span class="tag rust">Laravel Rust (release binary)</span>
+        <span class="tag php">Laravel PHP (Octane + FrankenPHP)</span>
+    </div>
+
+    <div class="chart" id="chart"></div>
+
+    <p class="method">
+        Method: i5-10210U laptop (8 threads), WSL2, MySQL 8 on the same machine, 200 rows. oha, 50 connections, 20 s per endpoint after warm-up.
+        PHP ran 8 Octane workers (one per thread). Every response checked to be HTTP 200. Informal: your app will differ.
+    </p>
+</div>
+<script>
+    const metrics = [
+        { title: 'GET /api/tasks (200 rows)', note: 'requests/sec · higher is better', unit: 'req/s', rust: 1397, php: 98, ratio: '~14× faster' },
+        { title: 'GET /api/tasks/1 (one row)', note: 'requests/sec · higher is better', unit: 'req/s', rust: 8412, php: 1134, ratio: '~7.4× faster' },
+        { title: 'Memory after load', note: 'MB · lower is better', unit: 'MB', rust: 72, php: 248, ratio: '~3.5× less' },
+    ];
+    const fmt = (n) => n.toLocaleString('en-US');
+    const MAX_BAR = 0.78; // leave room for the value label
+    document.getElementById('chart').innerHTML = metrics.map((m) => {
+        const max = Math.max(m.rust, m.php);
+        const row = (key, name) => `
+            <div class="row">
+                <span class="row-label">${name}</span>
+                <div class="track axis">
+                    <div class="bar ${key}" style="width:${(m[key] / max) * MAX_BAR * 100}%"></div>
+                    <span class="val">${fmt(m[key])}<small>${m.unit}</small></span>
+                </div>
+            </div>`;
+        return `
+            <div class="metric">
+                <div class="metric-head">
+                    <span class="metric-title">${m.title}</span>
+                    <span class="metric-note">${m.note} · <b style="color:var(--text-primary)">Rust ${m.ratio}</b></span>
+                </div>
+                ${row('rust', 'Laravel Rust')}
+                ${row('php', 'Laravel PHP')}
+            </div>`;
+    }).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laravel Rust LinkedIn post</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: a calm review desk for one social post, nothing louder than the slides themselves.
+   IDEA: the post as it will appear in the feed: text above, a swipeable photo strip below.
+   PICTURE: the 7-photo carousel, large, the slides carry the visuals.
+   COLOUR and TYPE: the slides' own near-black ground with Rust orange and PHP blue; Inter throughout.
+   LAYOUT: one centred column like a feed card; text, carousel, then file notes. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#0f0f10);--card:light-dark(#ffffff,#19191a);--ink:light-dark(#191919,#efefef);--muted:light-dark(#5f5f5f,#9c9c9c);--line:light-dark(#e3e0da,#2f2f33);--rust:light-dark(#c4501a,#e76624);--php:light-dark(#1f6fd1,#338ced)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px) 64px;display:grid;gap:22px}
+h1{font-size:clamp(28px,4.4vw,40px);line-height:1.08;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.head b{font-size:15px}
+.head span{color:var(--muted);font-size:14px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--php);outline-offset:2px}
+.text{white-space:pre-wrap;padding:18px;font-size:16px;line-height:1.6;max-height:none}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 18px;scrollbar-width:thin}
+.strip figure{flex:0 0 min(78%,420px);margin:0;scroll-snap-align:center}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block;border:1px solid var(--line);background:#0f0f10}
+.strip figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 18px 16px}
+.nav .count{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.notes{color:var(--muted);font-size:15px}
+.notes code{color:var(--ink)}
+.status{font-size:14px;color:var(--rust);min-height:20px}
+@media (prefers-reduced-motion:reduce){.strip{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Laravel Rust vs Laravel PHP: LinkedIn post</h1>
+    <p class="sub">Post text and 7 photos (1080×1350, rendered at 2×). Upload the photos in this order.</p>
+  </header>
+
+  <section class="card" aria-label="Post text">
+    <div class="head"><b>Post text</b><button id="copy" type="button">Copy text</button></div>
+    <div class="text" id="post">Laravel Rust dropped its first beta yesterday. So I built the same app twice. 🦀🐘
+
+Same Tasks app. Same routes, same React page, same tests, same MySQL database. Once in Laravel Rust, once in Laravel PHP 13. Then I compared everything.
+
+What surprised me most: it still feels like Laravel.
+Routes, resources, migrations, factories and tests read almost line-for-line the same. If you know Laravel, you can read Laravel Rust on day one.
+
+What actually changed:
+
+🔹 The model struct is the schema. Nullable columns are Option&lt;T&gt;, and a misspelled column is a compile error, not a 500 in production.
+🔹 Forms must say who may submit them (#[validate(anyone)]), or the code won't compile.
+🔹 redirect!(index) points to a function, not a route name string. Rename it and the build tells you.
+🔹 Relationships are never lazy-loaded, so N+1 queries can't sneak in.
+🔹 The whole app ships as one binary, with migrations compiled in.
+
+The numbers (informal laptop benchmark, both apps tuned for production, PHP on Octane + FrankenPHP):
+
+⚡ ~14× more requests/sec on a 200-row JSON list (1,397 vs 98)
+⚡ ~7.4× on a single-row endpoint (8,412 vs 1,134)
+💾 ~3.5× less memory (72 MB vs 248 MB)
+
+The price: the first release build took 10 minutes, and every release rebuild takes about 21 seconds. With PHP you just hit refresh.
+
+My favorite lesson: my first benchmark showed 29,000 req/s. Every single response was an HTTP 400 😅 In production, Laravel Rust only answers the host in APP_URL. Always check status codes before you trust a benchmark.
+
+My take: it's not a PHP replacement today. It's a beta, and Laravel PHP isn't going anywhere. But this is the first time "Laravel" and "one fast, type-checked binary" fit in the same sentence. I'll be watching 1.0 closely.
+
+Full code comparison and method are in the photos 👉
+
+Would you try Laravel Rust on your next project? 👇
+
+#Laravel #Rust #PHP #WebDevelopment #Backend #SoftwareEngineering</div>
+    <p class="status" id="status" role="status" style="padding:0 18px"></p>
+  </section>
+
+  <section class="card" aria-label="Photos">
+    <div class="head"><b>Photos</b><span id="count-top">7 images</span></div>
+    <div class="strip" id="strip" tabindex="0"></div>
+    <div class="nav">
+      <button class="ghost" id="prev" type="button">← Previous</button>
+      <span class="count" id="count">1 / 7</span>
+      <button class="ghost" id="next" type="button">Next →</button>
+    </div>
+  </section>
+
+  <p class="notes">The files are in the project at <code>linkedin/photos/</code> (PNG) and <code>linkedin/post.md</code>. Each slide's HTML source sits next to them so you can edit and re-render.</p>
+</main>
+<script>
+{
+  const photos = [
+    ['1-cover.png', 'Cover: I built the same app twice'],
+    ['2-same-app.png', 'Same app, two stacks'],
+    ['3-model.png', 'Models: the struct is the schema'],
+    ['4-compile-time.png', 'Validation & handlers: compile-time safety'],
+    ['5-benchmark.png', 'Benchmark'],
+    ['6-tradeoff.png', 'The tradeoff: build times'],
+    ['7-verdict.png', 'Lesson & verdict'],
+  ];
+  const strip = document.getElementById('strip');
+  strip.innerHTML = photos.map(([f, c], i) =>
+    `<figure><img src="photos/${f}" alt="${c}" loading="${i < 2 ? 'eager' : 'lazy'}"><figcaption>${i + 1}. ${c}</figcaption></figure>`).join('');
+  const items = [...strip.children];
+  const count = document.getElementById('count');
+  let current = 0;
+  const go = (i) => { current = Math.max(0, Math.min(items.length - 1, i)); items[current].scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'}); };
+  document.getElementById('prev').addEventListener('click', () => go(current - 1));
+  document.getElementById('next').addEventListener('click', () => go(current + 1));
+  strip.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); } });
+  const io = new IntersectionObserver((entries) => {
+    for (const en of entries) if (en.isIntersecting && en.intersectionRatio > 0.6) { current = items.indexOf(en.target); count.textContent = `${current + 1} / ${items.length}`; }
+  }, {root: strip, threshold: [0.6]});
+  items.forEach((it) => io.observe(it));
+
+  const status = document.getElementById('status');
+  document.getElementById('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('post').textContent); status.textContent = 'Copied. Paste it into LinkedIn.'; }
+    catch { status.textContent = 'Copy was blocked here. Select the text above and copy it manually.'; }
+  });
+}
+</script>
+</body>
+</html>

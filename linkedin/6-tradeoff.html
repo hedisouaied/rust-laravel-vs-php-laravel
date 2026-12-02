@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<style>
+    table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface-1); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; }
+    th, td { text-align: left; padding: 24px 28px; font-size: 25px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    th { font-size: 20px; font-weight: 700; color: var(--text-secondary); letter-spacing: 0.04em; }
+    td:first-child { color: var(--text-secondary); width: 42%; }
+    td.big { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .good { color: var(--text-primary); }
+    .lead { margin-top: auto; }
+    th, td { padding: 28px 28px; }
+</style>
+</head>
+<body>
+<div class="slide">
+    <div class="kicker">05 · The tradeoff</div>
+    <h2>Speed at runtime is paid for at <span class="rust">build time.</span></h2>
+
+    <table>
+        <thead><tr><th></th><th class="rust">LARAVEL RUST</th><th class="php">LARAVEL PHP</th></tr></thead>
+        <tbody>
+            <tr><td>First release build</td><td class="big">10 min 13 s</td><td class="big">none</td></tr>
+            <tr><td>Edit one handler, dev build</td><td class="big">2.6 s</td><td class="big">0 s</td></tr>
+            <tr><td>Edit one handler, release build</td><td class="big">21 s</td><td class="big">0 s</td></tr>
+            <tr><td>What you deploy</td><td class="big good">1 binary, 70 MB<br><span style="font-weight:400;color:var(--text-secondary);font-size:21px">migrations compiled in</span></td><td class="big good">source + vendor/</td></tr>
+            <tr><td>Migrations</td><td class="big good">forward-only</td><td class="big good">up() + down()</td></tr>
+            <tr><td>Maturity</td><td class="big good">beta (0.x)</td><td class="big good">15 years, stable</td></tr>
+        </tbody>
+    </table>
+
+    <p class="lead">The surprise: <strong>it still feels like Laravel.</strong> Routes, resources, migrations, factories and tests read almost line-for-line the same.</p>
+</div>
+</body>
+</html>
